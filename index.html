@@ -487,7 +487,7 @@
 "use strict";
 
 /* ================= CONFIG / DATA ================= */
-const BUILD_VERSION = '2026-07-07.1 · fable';
+const BUILD_VERSION = '2026-08-08.1 · jadwal-resmi';
 const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 
@@ -498,50 +498,35 @@ const PLAN_END   = '2026-12-20';
 const LIVE_CLASS_SCHEDULE = [
   { tahap:1, subtes:'Verbal',         label:'Live Class Verbal',         dates:['2026-07-09','2026-07-16','2026-07-23','2026-07-30','2026-08-06','2026-08-13','2026-08-20'] },
   { tahap:1, subtes:'Diagrammatical', label:'Live Class Diagrammatical', dates:['2026-07-06','2026-07-20'] },
-  { tahap:2, subtes:'Bahasa Inggris', label:'Live Class Bahasa Inggris', dates:['2026-07-03','2026-07-10','2026-07-17','2026-07-24','2026-07-31'] },
+  { tahap:2, subtes:'TBI',            label:'Live Class TBI',            dates:['2026-07-03','2026-07-10','2026-07-17','2026-07-24','2026-07-31'] },
   { tahap:2, subtes:'TPK',            label:'Live Class TPK',            dates:['2026-07-11','2026-07-18','2026-07-25'] },
   { tahap:3, subtes:'RGD',            label:'Live Class Simulasi RGD',   dates:['2026-07-13','2026-07-27'] }
 ];
 
-const scenarios = {
-  agustus: [
-    {label:'Pengisian Online Application', start:'2026-08-07', end:'2026-08-12'},
-    {label:'Pengumuman Hasil Seleksi Administrasi', start:'2026-08-24'},
-    {label:'Pelaksanaan Tes Potensi Dasar (TPD)', start:'2026-08-27', end:'2026-08-28'},
-    {label:'Pengumuman Hasil TPD', start:'2026-09-07'},
-    {label:'Pelaksanaan TPU, TPK & Tes Bahasa Inggris', start:'2026-09-11', end:'2026-09-12'},
-    {label:'Pengumuman Hasil TPU/TPK/TBI', start:'2026-09-21'},
-    {label:'Pelaksanaan Seleksi Psikologi', start:'2026-09-24', end:'2026-09-29'},
-    {label:'Pengumuman Hasil Psikologi', start:'2026-10-07'},
-    {label:'Tes Kesehatan & Psikiatri', start:'2026-10-11', end:'2026-10-17'},
-    {label:'Pengumuman Hasil Tes Kesehatan', start:'2026-10-26'},
-    {label:'Wawancara Pra-Tahap Akhir', start:'2026-10-29', end:'2026-11-02'},
-    {label:'Pengumuman Hasil Wawancara', start:'2026-11-09'},
-    {label:'Seleksi Tahap Akhir', start:'2026-11-13', end:'2026-11-15'},
-    {label:'Pengumuman Hasil Akhir', start:'2026-11-19'}
-  ],
-  september: [
-    {label:'Pengisian Online Application', start:'2026-09-07', end:'2026-09-12'},
-    {label:'Pengumuman Hasil Seleksi Administrasi', start:'2026-09-24'},
-    {label:'Pelaksanaan Tes Potensi Dasar (TPD)', start:'2026-09-27', end:'2026-09-28'},
-    {label:'Pengumuman Hasil TPD', start:'2026-10-07'},
-    {label:'Pelaksanaan TPU, TPK & Tes Bahasa Inggris', start:'2026-10-11', end:'2026-10-12'},
-    {label:'Pengumuman Hasil TPU/TPK/TBI', start:'2026-10-21'},
-    {label:'Pelaksanaan Seleksi Psikologi', start:'2026-10-24', end:'2026-10-29'},
-    {label:'Pengumuman Hasil Psikologi', start:'2026-11-07'},
-    {label:'Tes Kesehatan & Psikiatri', start:'2026-11-11', end:'2026-11-17'},
-    {label:'Pengumuman Hasil Tes Kesehatan', start:'2026-11-26'},
-    {label:'Wawancara Pra-Tahap Akhir', start:'2026-11-29', end:'2026-12-02'},
-    {label:'Pengumuman Hasil Wawancara', start:'2026-12-09'},
-    {label:'Seleksi Tahap Akhir', start:'2026-12-13', end:'2026-12-15'},
-    {label:'Pengumuman Hasil Akhir', start:'2026-12-19'}
-  ]
-};
+/* Jadwal resmi PCPM 41 — sumber: rekrutmenpcpmbi.id/41/pengumuman (diambil 8 Agustus 2026).
+   Tanggal "Minggu ke-N" dari BI dikonversi ke rentang 7 hari (mgg1=tgl1-7, mgg2=8-14, mgg3=15-21, mgg4=22-28, mgg5=29-akhir bulan).
+   Seluruh jadwal ini masih berstatus TENTATIVE menurut pengumuman resmi BI. */
+const SCHEDULE_EVENTS = [
+  {label:'Pengisian Online Application', start:'2026-08-09', end:'2026-08-14'},
+  {label:'Pengumuman Hasil Seleksi Administrasi', start:'2026-09-02'},
+  {label:'Pelaksanaan Seleksi Potensi Dasar (TPD)', start:'2026-09-01', end:'2026-09-07'},
+  {label:'Pengumuman Hasil Seleksi Potensi Dasar (TPD)', start:'2026-09-15', end:'2026-09-21'},
+  {label:'Pelaksanaan Seleksi Pengetahuan Teknis (TPU/TPK/Bahasa Inggris)', start:'2026-09-15', end:'2026-09-21'},
+  {label:'Pengumuman Hasil Seleksi Pengetahuan Teknis', start:'2026-09-22', end:'2026-09-28'},
+  {label:'Pelaksanaan Seleksi Psikologi', start:'2026-10-08', end:'2026-10-14'},
+  {label:'Pengumuman Hasil Seleksi Psikologi', start:'2026-10-22', end:'2026-10-28'},
+  {label:'Pelaksanaan Seleksi Kesehatan dan Psikiatri', start:'2026-10-29', end:'2026-10-31'},
+  {label:'Pengumuman Hasil Seleksi Kesehatan dan Psikiatri', start:'2026-11-08', end:'2026-11-14'},
+  {label:'Pelaksanaan Seleksi Wawancara Pra Tahap Akhir', start:'2026-11-15', end:'2026-11-21'},
+  {label:'Pengumuman Hasil Seleksi Wawancara Pra Tahap Akhir', start:'2026-12-01', end:'2026-12-07'},
+  {label:'Pelaksanaan Seleksi Tahap Akhir', start:'2026-12-01', end:'2026-12-07'},
+  {label:'Pengumuman Hasil Akhir (TBA)', start:'2026-12-15'}
+];
 
 const TAHAP_META = {
-  1:{title:'Tahap 1 — Tes Potensi Dasar (TPD)', sub:'Verbal · Numerikal · Digit Symbol · Diagrammatical', categories:['Live Class','Booster','Tryout'], anchorLabel:'Pelaksanaan Tes Potensi Dasar (TPD)'},
-  2:{title:'Tahap 2 — TPU, TPK & Bahasa Inggris', sub:'Pengetahuan Umum · Kebanksentralan · Bahasa Inggris', categories:['Live Class','Materi','Booster','Tryout'], anchorLabel:'Pelaksanaan TPU, TPK & Tes Bahasa Inggris'},
-  3:{title:'Tahap 3 — Wawancara, RGD & Interview', sub:'Persiapan tahap akhir seleksi', categories:['Live Class','Materi','Booster'], anchorLabel:'Wawancara Pra-Tahap Akhir'}
+  1:{title:'Tahap 1 — Tes Potensi Dasar (TPD)', sub:'Verbal · Numerikal · Digit Symbol · Diagrammatical', categories:['Live Class','Booster','Tryout'], anchorLabel:'Pelaksanaan Seleksi Potensi Dasar (TPD)'},
+  2:{title:'Tahap 2 — TPU, TPK & Bahasa Inggris', sub:'Pengetahuan Umum · Kebanksentralan · Bahasa Inggris', categories:['Live Class','Materi','Booster','Tryout'], anchorLabel:'Pelaksanaan Seleksi Pengetahuan Teknis (TPU/TPK/Bahasa Inggris)'},
+  3:{title:'Tahap 3 — Wawancara, RGD & Interview', sub:'Persiapan tahap akhir seleksi', categories:['Live Class','Materi','Booster'], anchorLabel:'Pelaksanaan Seleksi Wawancara Pra Tahap Akhir'}
 };
 
 function genItems(){
@@ -558,12 +543,10 @@ function genItems(){
   for(let i=1;i<=25;i++) push(`t1-bo-diag-${i}`,1,'Booster',`Booster Diagrammatical — Paket ${i}`);
   for(let i=1;i<=15;i++) push(`t1-to-${i}`,1,'Tryout',`Tryout TPD — Paket ${i} (4 subtes gabungan)`);
 
-  push('t2-lc-tpu-1',2,'Live Class','Live Class TPU #1');
-  for(let i=1;i<=9;i++) push(`t2-lc-tpk-${i}`,2,'Live Class',`Live Class TPK #${i}`);
-  for(let i=1;i<=5;i++) push(`t2-lc-tbiw-${i}`,2,'Live Class',`Live Class TBIW #${i}`);
-  for(let i=1;i<=5;i++) push(`t2-lc-tbis-${i}`,2,'Live Class',`Live Class TBIS #${i}`);
+  for(let i=1;i<=10;i++) push(`t2-lc-tpk-${i}`,2,'Live Class',`Live Class TPK #${i}`);
+  for(let i=1;i<=10;i++) push(`t2-lc-tbi-${i}`,2,'Live Class',`Live Class TBI #${i}`);
 
-  const masterNotes=['Pengenalan Bank Indonesia','Inflasi dan Nilai Tukar','Instrumen Kebijakan Moneter','Stabilitas Sistem Keuangan & Kebijakan Makroprudensial','General Knowledge Economics & Finance','Sistem Pembayaran & Pengelolaan Uang Rupiah','Blueprint Bank Indonesia'];
+  const masterNotes=['Pengenalan Bank Indonesia','Inflasi dan Nilai Tukar','Kebijakan Moneter','Stabilitas Sistem Keuangan & Makroprudensial','Sistem Pembayaran','Pengelolaan Uang Rupiah','Pengetahuan Umum Wawasan Kebangsaan','Pengetahuan Umum Ekonomi, Keuangan, dan Kerja Sama Multilateral'];
   masterNotes.forEach((t,idx)=>push(`t2-mt-mn-${idx+1}`,2,'Materi',`Master Notes Bab ${idx+1}: ${t}`));
   const townhall=['Stabilitas Harga (DKEM)','Stabilitas Nilai Tukar (DKEM)','Pemanfaatan Teknologi (DEIH)','Sistem Pembayaran (DKSP)','Ketersediaan Uang (DPU)','Pemimpin (DSDM)'];
   townhall.forEach((t,idx)=>push(`t2-mt-th-${idx+1}`,2,'Materi',`Pra Town Hall: ${t}`));
@@ -589,7 +572,7 @@ const TOTAL_ITEMS = ITEMS.length;
 
 /* ================= STATE / STORAGE ================= */
 function defaultState(){
-  return { scenario:'agustus', items:{}, days:{} };
+  return { items:{}, days:{} };
 }
 let state = defaultState();
 let storageOK = true;
@@ -656,6 +639,20 @@ async function loadState(){
       migrated = true;
     }
   });
+  /* migrasi: Live Class TPU dihapus; Live Class TBIW + TBIS digabung jadi Live Class TBI */
+  if('t2-lc-tpu-1' in state.items){ delete state.items['t2-lc-tpu-1']; migrated = true; }
+  {
+    const mergedDone = [];
+    for(let i=1;i<=5;i++){
+      const wKey = `t2-lc-tbiw-${i}`, sKey = `t2-lc-tbis-${i}`;
+      if(state.items[wKey]!==undefined || state.items[sKey]!==undefined){
+        mergedDone.push(!!state.items[wKey] && !!state.items[sKey]);
+        delete state.items[wKey]; delete state.items[sKey];
+        migrated = true;
+      }
+    }
+    mergedDone.forEach((done,idx)=>{ if(done) state.items[`t2-lc-tbi-${idx+1}`] = true; });
+  }
   if(migrated) scheduleSave();
   if(storageKind==='memory'){
     showToast('Browser ini memblokir penyimpanan lokal — progres hanya tersimpan selama tab ini terbuka.');
@@ -692,7 +689,7 @@ function showToast(msg){
   showToast._h=setTimeout(()=>t.classList.remove('show'),2200);
 }
 
-function currentEvents(){ return scenarios[state.scenario]; }
+function currentEvents(){ return SCHEDULE_EVENTS; }
 function findEvent(label){ return currentEvents().find(e=>e.label===label); }
 function getDeadline(tahap){
   const ev = findEvent(TAHAP_META[tahap].anchorLabel);
@@ -778,7 +775,7 @@ function todaysQuote(){
 /* ================= REKOMENDASI HARIAN ================= */
 const SUBTES_MAP = {
   1:{'Verbal':['verbal'], 'Numerikal':['num'], 'Digit Symbol':['ds'], 'Diagrammatical':['diag','fn']},
-  2:{'TPU':['tpu'], 'TPK':['tpk'], 'Bahasa Inggris':['tbiw','tbis','tbir']},
+  2:{'TPU':['tpu'], 'TPK':['tpk'], 'Bahasa Inggris':['tbiw','tbis','tbir','tbi']},
   3:{'RGD':['rgd'], 'Interview':['interview'], 'Speed Test':['speed']}
 };
 function itemMatchesSubtes(it, tahap, subtes){
@@ -867,17 +864,16 @@ function heroTicketHtml(){
   const dKey = toKey(today());
   const events = currentEvents();
   const next = events.find(e => (e.end||e.start) >= dKey);
-  const scenLabel = state.scenario==='agustus' ? 'Agustus · worst case' : 'September · moderat';
 
   if(!next){
     return `
       <div class="hero-ticket">
         <div class="ht-main">
-          <div class="ht-eyebrow">Skenario ${escapeHtml(scenLabel)}</div>
+          <div class="ht-eyebrow">Jadwal Resmi PCPM 41</div>
           <div class="ht-label">Semua tahapan seleksi sudah lewat.</div>
-          <div class="ht-date">Skenario ini selesai — cek pengumuman resmi.</div>
+          <div class="ht-date">Cek pengumuman resmi untuk info selanjutnya.</div>
           <div class="ht-barcode"></div>
-          <div class="ht-serial">PCPM41 / ${state.scenario.toUpperCase()}</div>
+          <div class="ht-serial">PCPM41 / RESMI</div>
         </div>
         <div class="ht-stub"><div class="ht-h today">SELESAI</div></div>
       </div>`;
@@ -902,11 +898,11 @@ function heroTicketHtml(){
   return `
     <div class="hero-ticket">
       <div class="ht-main">
-        <div class="ht-eyebrow">Milestone berikutnya · Skenario ${escapeHtml(scenLabel)}</div>
+        <div class="ht-eyebrow">Milestone berikutnya · Jadwal Resmi (tentatif)</div>
         <div class="ht-label">${escapeHtml(next.label)}</div>
         <div class="ht-date">${escapeHtml(range)}</div>
         <div class="ht-barcode"></div>
-        <div class="ht-serial">PCPM41 / ${state.scenario.toUpperCase()} / H${h>0?'-'+h:'0'}</div>
+        <div class="ht-serial">PCPM41 / RESMI / H${h>0?'-'+h:'0'}</div>
       </div>
       <div class="ht-stub">${stub}</div>
     </div>`;
@@ -1120,7 +1116,7 @@ function renderDashboard(){
   /* --- roadmap --- */
   document.getElementById('dashRoadmap').innerHTML = roadmapCardHtml();
 
-  /* --- timeline + scenario --- */
+  /* --- timeline (jadwal resmi) --- */
   renderTimeline();
 
   /* --- footer --- */
@@ -1165,16 +1161,8 @@ function renderTimeline(){
 
   document.getElementById('dashTimeline').innerHTML = `
     <div class="card timeline-card">
-      <div class="section-title">Skenario Tanggal Online Application</div>
-      <p style="font-size:12.5px;color:var(--ink-soft);margin:0;">Belum ada jadwal resmi PCPM 41. Pilih skenario untuk menggeser semua tenggat &amp; tanggal tes di bawah secara otomatis.</p>
-      <div class="seg" role="group" aria-label="Pilih skenario">
-        <button class="seg-btn ${state.scenario==='agustus'?'active':''}" data-action="set-scenario" data-value="agustus">
-          Agustus<span class="seg-sub">worst case</span>
-        </button>
-        <button class="seg-btn ${state.scenario==='september'?'active':''}" data-action="set-scenario" data-value="september">
-          September<span class="seg-sub">moderat · seperti PCPM 40</span>
-        </button>
-      </div>
+      <div class="section-title">Jadwal Resmi Seleksi PCPM 41</div>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:0;">Sumber: rekrutmenpcpmbi.id/41/pengumuman. Tanggal yang tertulis "Minggu ke-N" dikonversi ke rentang 7 hari dan seluruh jadwal masih berstatus <b>tentative</b> menurut BI — pantau kanal resmi untuk perubahan.</p>
       <div class="ticket-grid">${tickets}</div>
       ${moreBtn}
     </div>`;
@@ -1335,16 +1323,6 @@ document.getElementById('app').addEventListener('click', (e)=>{
   if(tweetNext){
     tweetIndex = (tweetIndex + 1) % TWEET_URLS.length;
     renderTweet();
-    return;
-  }
-  const scenarioBtn = e.target.closest('[data-action="set-scenario"]');
-  if(scenarioBtn){
-    if(state.scenario !== scenarioBtn.dataset.value){
-      state.scenario = scenarioBtn.dataset.value;
-      scheduleSave();
-      renderDashboard();
-      renderWeekly();
-    }
     return;
   }
   const ticketsBtn = e.target.closest('[data-action="toggle-tickets"]');
